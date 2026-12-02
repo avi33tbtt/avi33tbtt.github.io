@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A comparative architectural analysis of Google's MedGemma EHR Navigator and the VibeRounds clinical analytics applications.">
+<title>MedGemma EHR Navigator vs VibeRounds | Clinical Intelligence Architecture</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#172033;--muted:#5d687b;--line:#dfe5ee;--blue:#2457a7;--blue-soft:#edf4ff;--green:#14785c;--green-soft:#eaf7f1;--amber:#94620b;--amber-soft:#fff6df;--shadow:0 12px 36px rgba(24,39,75,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:32px 22px 70px}
+.hero{background:linear-gradient(135deg,#12294d,#2457a7 70%,#3e789e);color:#fff;border-radius:24px;padding:54px 48px;box-shadow:var(--shadow)}
+.kicker{text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:750;opacity:.8}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;max-width:850px;margin:14px 0}.hero p{max-width:790px;color:#e4edff;font-size:1.1rem}.meta{font-size:.86rem;color:#d4e1f7;margin-top:24px}
+nav{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 34px}nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.85rem;color:#33415a}
+section{margin:38px 0}.section-label{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-weight:800}h2{font-size:1.8rem;line-height:1.2;margin:7px 0 16px}h3{font-size:1.16rem;margin:0 0 8px}p{margin:10px 0}.lead{font-size:1.08rem;color:#39465b;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow)}.card p{color:var(--muted);font-size:.94rem}.tag{display:inline-block;font-size:.72rem;font-weight:750;padding:4px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-bottom:10px}.tag.green{background:var(--green-soft);color:var(--green)}.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.callout{background:var(--blue-soft);border-left:4px solid var(--blue);padding:18px 20px;border-radius:10px;margin:18px 0}.caution{background:var(--amber-soft);border-left-color:#c18a20}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f4fa;font-size:.86rem;color:#344158}td{font-size:.91rem}tr:last-child td{border-bottom:0}.yes{color:var(--green);font-weight:700}.partial{color:var(--amber);font-weight:700}.no{color:#697386}
+.flow{display:grid;gap:10px;max-width:850px;margin:20px auto}.node{padding:15px 18px;border:1px solid #cbd8ea;background:var(--blue-soft);border-radius:12px;text-align:center;font-weight:700}.node small{display:block;font-weight:450;color:var(--muted);font-size:.84rem}.node.green{background:var(--green-soft);border-color:#c8e6d8}.arrow{text-align:center;color:#74839b;font-size:1.3rem;line-height:1}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.list{padding-left:20px}.list li{margin:7px 0}.footnotes{font-size:.88rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:22px;margin-top:55px;color:var(--muted);font-size:.88rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.hero{padding:36px 25px}.wrap{padding:18px 14px 50px}}
+@media print{body{background:#fff}.hero{box-shadow:none}.card,.table-wrap{box-shadow:none}nav{display:none}.wrap{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Clinical intelligence architecture · Comparative analysis</div>
+  <h1>MedGemma EHR Navigator vs VibeRounds</h1>
+  <p>From AI-powered navigation of an individual electronic health record to a broader environment for authoring, applying and sharing reusable clinical intelligence.</p>
+  <div class="meta">Prepared 2 December 2026 · An architectural comparison, not a clinical validation or independent code audit</div>
+</header>
+
+<nav aria-label="Page contents">
+  <a href="#thesis">Core distinction</a><a href="#systems">The systems</a><a href="#comparison">Comparison</a><a href="#architecture">Architectures</a><a href="#integration">Integration opportunity</a><a href="#assessment">Assessment</a><a href="#sources">Sources</a>
+</nav>
+
+<section id="thesis">
+  <div class="section-label">01 · Core distinction</div>
+  <h2>Different problems, overlapping clinical context</h2>
+  <p class="lead"><strong>Google's MedGemma EHR Navigator demonstrates how an AI agent can use MedGemma's medical comprehension to navigate a patient's FHIR record.</strong> VibeRounds is pursuing a broader clinical analytics and intelligence environment: one that can work at both the individual-case and population levels, and aims to make clinical analytics and pathways reusable.</p>
+  <div class="callout"><strong>The central distinction:</strong> EHR Navigator is primarily about finding and synthesizing information in an existing patient record. VibeRounds is oriented toward creating, executing and reusing structured clinical intelligence across cases and cohorts.</div>
+  <p>This is not a claim that one system is universally better. They have different scopes, and the maturity of each capability must be judged separately from its architectural ambition.</p>
+</section>
+
+<section id="systems">
+  <div class="section-label">02 · The systems</div>
+  <h2>Three applications to compare</h2>
+  <div class="grid">
+    <article class="card">
+      <span class="tag">Google / MedGemma</span>
+      <h3>MedGemma EHR Navigator</h3>
+      <p>A demonstration agent showing how MedGemma can use its understanding of FHIR resources to navigate a patient's health record and respond to questions using relevant record information.</p>
+      <p><a href="https://deepmind.google/models/gemma/medgemma/" target="_blank" rel="noopener">MedGemma overview</a> · <a href="https://github.com/Google-Health/medgemma/blob/main/notebooks/ehr_navigator_agent.ipynb" target="_blank" rel="noopener">EHR Navigator notebook</a></p>
+    </article>
+    <article class="card">
+      <span class="tag green">VibeRounds</span>
+      <h3>Clinical Analytics App</h3>
+      <p>The population/cohort analytics application. Its documented scope includes FHIR-oriented data ingestion, cohort and population management, analytics, pathways, patient trajectories, pattern tooling and research-oriented workflows.</p>
+      <p><a href="https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App" target="_blank" rel="noopener">Open repository</a></p>
+    </article>
+    <article class="card">
+      <span class="tag green">VibeRounds</span>
+      <h3>Case-Based Clinical Analytics App</h3>
+      <p>The newer case-oriented application, intended to support analysis around selected patients or cases. Its intended direction brings patient-level exploration, templates and LLM-assisted analysis closer to a reusable clinical-intelligence workflow.</p>
+      <p><a href="https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App" target="_blank" rel="noopener">Open repository</a></p>
+    </article>
+  </div>
+  <div class="callout caution"><strong>Scope and evidence note:</strong> This page summarizes the published project descriptions and the architecture discussed by the project author. It does not claim that every feature in a README or roadmap is complete, production-ready or clinically validated. In particular, planned integration with CCIS or a marketplace should be read as planned unless the relevant repository demonstrates a completed implementation.</div>
+</section>
+
+<section id="comparison">
+  <div class="section-label">03 · Capability comparison</div>
+  <h2>Where the systems differ</h2>
+  <p class="lead">The table distinguishes each application's primary purpose from adjacent or planned capabilities. “Not core” does not mean technically impossible; it means the capability is not the central documented purpose of that system.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Capability</th><th>MedGemma EHR Navigator</th><th>VibeRounds Clinical Analytics</th><th>VibeRounds Case-Based</th></tr></thead>
+    <tbody>
+      <tr><td>FHIR record comprehension / navigation</td><td class="yes">Core demonstration</td><td>FHIR data exploration</td><td>Patient/case exploration</td></tr>
+      <tr><td>Individual patient analysis</td><td class="yes">Core demonstration</td><td>Available through patient-oriented tools</td><td class="yes">Core direction</td></tr>
+      <tr><td>Population and cohort analytics</td><td class="no">Not its primary purpose</td><td class="yes">Core purpose</td><td class="no">Not primary purpose</td></tr>
+      <tr><td>Reusable clinical analytics</td><td class="no">Not core</td><td class="yes">Documented analytics tooling</td><td class="partial">Intended through templates / CCIS integration</td></tr>
+      <tr><td>Clinical pathways and trajectories</td><td class="no">Not core</td><td class="yes">Documented project capability</td><td class="partial">Case-level application and future integration direction</td></tr>
+      <tr><td>Pattern authoring and validation</td><td class="no">Not core</td><td class="yes">Documented pattern tooling</td><td class="partial">Depends on implemented case-app features</td></tr>
+      <tr><td>Medical language / image model</td><td class="yes">MedGemma model foundation</td><td>Can integrate external models</td><td>LLM-assisted design; model choice is implementation-dependent</td></tr>
+      <tr><td>Research / evidence workflows</td><td class="no">Not the navigator's primary purpose</td><td class="yes">Research-oriented tools documented</td><td class="partial">Exploratory case analysis</td></tr>
+      <tr><td>Clinical intelligence marketplace</td><td class="no">Not part of the navigator demonstration</td><td class="partial">Part of wider VibeRounds ecosystem</td><td class="partial">Planned connection to CCIS / Studio</td></tr>
+      <tr><td>Independent clinical validation</td><td class="partial">Requires downstream validation</td><td class="partial">Not established by repository documentation alone</td><td class="partial">Not established by repository documentation alone</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="footnotes">The VibeRounds entries describe documented project scope, not a guarantee that every listed function has passed external validation. Check the current source code, tests and task trackers for implementation status.</p>
+</section>
+
+<section id="architecture">
+  <div class="section-label">04 · Architectural comparison</div>
+  <h2>Two different workflows</h2>
+  <div class="split">
+    <div class="card">
+      <span class="tag">EHR Navigator pattern</span>
+      <h3>Navigate a patient record</h3>
+      <div class="flow">
+        <div class="node">FHIR patient record<small>Resources and longitudinal clinical information</small></div>
+        <div class="arrow">↓</div>
+        <div class="node">Agent retrieves relevant information<small>MedGemma contributes medical text comprehension</small></div>
+        <div class="arrow">↓</div>
+        <div class="node">Synthesized response<small>Answer grounded in retrieved record context</small></div>
+      </div>
+      <p class="footnotes">This illustrates the EHR Navigator concept, not a complete production architecture or a guarantee that every answer is correct.</p>
+    </div>
+    <div class="card">
+      <span class="tag green">VibeRounds direction</span>
+      <h3>Apply reusable clinical intelligence</h3>
+      <div class="flow">
+        <div class="node green">FHIR data / patient cases<small>Individual records or imported populations</small></div>
+        <div class="arrow">↓</div>
+        <div class="node green">Case or cohort selection<small>Define the population or clinical question</small></div>
+        <div class="arrow">↓</div>
+        <div class="node green">Analytics, templates and pathways<small>Structured, testable intelligence packages</small></div>
+        <div class="arrow">↓</div>
+        <div class="node green">Analysis and interpretation<small>Deterministic results with optional AI assistance</small></div>
+        <div class="arrow">↓</div>
+        <div class="node green">Studio / CCIS / marketplace direction<small>Author, validate, publish and reuse packages</small></div>
+      </div>
+      <p class="footnotes">This represents the broader VibeRounds architectural direction. The complete end-to-end workflow should not be treated as finished merely because its components or plans exist.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">The distinctive idea in VibeRounds</h3>
+  <p>Rather than treating every clinical question as a one-off prompt to an LLM, VibeRounds aims to represent some clinical knowledge as structured artefacts: analytics definitions, cohort logic, pathways, contextual forms and reusable packages. Those artefacts can, in principle, be reviewed, versioned, tested and applied repeatedly.</p>
+</section>
+
+<section id="integration">
+  <div class="section-label">05 · Integration opportunity</div>
+  <h2>Complementary technologies, not necessarily competitors</h2>
+  <p class="lead">A medical model such as MedGemma could potentially become one intelligence component inside a wider VibeRounds architecture. It would not need to replace the analytics engine.</p>
+  <div class="flow">
+    <div class="node">EMR / FHIR data<small>Patient records, observations, medications, encounters</small></div>
+    <div class="arrow">↓</div>
+    <div class="node">Contextual intelligence layer<small>Structured clinical context, pathways and trajectories</small></div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="node">MedGemma / other LLM<small>Medical language and multimodal comprehension</small></div>
+      <div class="node green">CCIS analytics engine<small>Deterministic, explicit and testable calculations</small></div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="node green">Clinical Intelligence Studio<small>Author, review and validate reusable packages</small></div>
+    <div class="arrow">↓</div>
+    <div class="node green">Clinical Intelligence Marketplace<small>Distribute and reuse approved artefacts within defined scopes</small></div>
+  </div>
+  <h3>Three practical integration opportunities</h3>
+  <ol class="list">
+    <li><strong>MedGemma + Case-Based Analytics:</strong> use a medical model to help interpret clinical context, while structured analytics provide reproducible calculations and outputs.</li>
+    <li><strong>MedGemma + CCIS:</strong> use AI to explain or summarize results, while CCIS remains responsible for executing the defined analytics logic.</li>
+    <li><strong>MedGemma + Clinical Intelligence Studio:</strong> assist clinicians and analysts in drafting analytics or pathways, with schema checks, tests, review and approval before publication.</li>
+  </ol>
+  <div class="callout caution"><strong>Safety and governance principle:</strong> The LLM should not silently replace deterministic calculations, cohort definitions or pathway rules. Clinical outputs require traceable inputs, explicit logic, uncertainty handling, appropriate human review and validation in the intended setting.</div>
+</section>
+
+<section id="assessment">
+  <div class="section-label">06 · Overall assessment</div>
+  <h2>Where each has an advantage</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Dimension</th><th>Current architectural advantage</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Medical AI model research and model ecosystem</td><td class="yes">Google</td><td>MedGemma is a dedicated medical model family with published developer resources.</td></tr>
+      <tr><td>FHIR patient-record navigation demonstration</td><td class="yes">Google</td><td>The EHR Navigator is specifically built to demonstrate this workflow.</td></tr>
+      <tr><td>Population and cohort analytics</td><td class="yes">VibeRounds</td><td>This is a central purpose of the Clinical Analytics application.</td></tr>
+      <tr><td>Clinical pattern and analytics authoring</td><td class="yes">VibeRounds</td><td>The wider project documents structured analytics and pattern tooling.</td></tr>
+      <tr><td>Reusable clinical-intelligence marketplace</td><td class="partial">VibeRounds vision</td><td>The Studio / CCIS / marketplace architecture is a distinctive project direction; end-to-end maturity must be verified.</td></tr>
+      <tr><td>Real-world clinical deployment and outcomes</td><td class="no">Not established by these demos alone</td><td>Both require evidence from appropriate validation, governance and deployment processes.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3 style="margin-top:24px">The most defensible positioning</h3>
+  <p><strong>MedGemma EHR Navigator:</strong> an AI-powered demonstration of navigation and comprehension of existing clinical records.</p>
+  <p><strong>VibeRounds:</strong> an emerging clinical intelligence platform intended to create, apply and distribute reusable analytics and contextual clinical knowledge across individual cases and populations.</p>
+  <p>The distinctive VibeRounds proposition is not simply “AI answers questions about an EHR.” It is the possibility of turning clinical knowledge into structured, reusable and testable intelligence that can be applied to different patients, datasets and institutional workflows.</p>
+  <p>That is a broader architectural ambition than the EHR Navigator demonstration. Architectural breadth, however, is not the same as engineering maturity or clinical validation. Google's model ecosystem and research resources are substantial advantages; VibeRounds' differentiating proposition is its clinical analytics, authoring and reuse architecture.</p>
+  <div class="callout"><strong>Recommended development priority:</strong> Rather than trying to reproduce MedGemma's record-navigation agent, prioritize completing the Case-Based application and establishing a verified, tested integration with CCIS. Demonstrate one end-to-end workflow: import a permitted dataset, select a case or cohort, run a versioned analytic, inspect provenance and uncertainty, and produce a reproducible result.</div>
+</section>
+
+<section id="sources">
+  <div class="section-label">07 · References and evidence</div>
+  <h2>Primary sources</h2>
+  <ol class="list">
+    <li><a href="https://deepmind.google/models/gemma/medgemma/" target="_blank" rel="noopener">Google DeepMind — MedGemma</a>. Describes MedGemma as a collection of open models optimized for medical text and image comprehension, and links to the EHR Navigator demonstration.</li>
+    <li><a href="https://github.com/Google-Health/medgemma/blob/main/notebooks/ehr_navigator_agent.ipynb" target="_blank" rel="noopener">Google Health — EHR Navigator Agent notebook</a>. The demonstration notebook for navigating FHIR-format EHR data with MedGemma.</li>
+    <li><a href="https://github.com/Google-Health/medgemma/blob/main/notebooks/README.md" target="_blank" rel="noopener">Google Health — MedGemma notebooks</a>. Lists the EHR Navigator Agent as a demonstration.</li>
+    <li><a href="https://developers.google.com/health-ai-developer-foundations/medgemma/get-started" target="_blank" rel="noopener">Google for Developers — Get started with MedGemma</a>. Describes local experimentation, deployment options and fine-tuning.</li>
+    <li><a href="https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App" target="_blank" rel="noopener">VibeRounds — Clinical Analytics App</a>. Project source repository.</li>
+    <li><a href="https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App" target="_blank" rel="noopener">VibeRounds — Case-Based Clinical Analytics App</a>. Project source repository.</li>
+    <li><a href="https://github.com/avi33tbtt/Vibe-Rounds---CCIS" target="_blank" rel="noopener">VibeRounds — CCIS</a>. Contextual Clinical Intelligence Standard prototype and implementation notes.</li>
+    <li><a href="https://avi33tbtt.github.io/" target="_blank" rel="noopener">VibeRounds project portfolio</a>. Wider project context.</li>
+  </ol>
+  <p class="footnotes">MedGemma's own documentation cautions that the models are starting points for downstream healthcare applications and require appropriate validation and adaptation. Model outputs are not intended to directly inform clinical diagnosis or patient-management decisions without independent verification and appropriate clinical processes.</p>
+</section>
+
+<footer>
+  <strong>VibeRounds · Clinical Intelligence Architecture</strong>
+  <h2>AI assistance, authorship and limitations</h2>
+  <p>This comparative article was prepared with the assistance of ChatGPT (OpenAI), which supported the research, analysis, writing and presentation of the comparison between Google MedGemma EHR Navigator and the VibeRounds applications.</p>
+  <p>The article reflects an architectural and conceptual comparison based on publicly available documentation, repository information and project context available at the time of writing. It is not an official statement from Google, an independent technical audit, a clinical evaluation or an endorsement by either project.</p>
+  <p>Descriptions of VibeRounds features should be interpreted in light of the implementation status of the relevant repositories. Planned capabilities should not be confused with completed or clinically validated functionality. AI-generated analysis may contain errors and should be independently verified.</p>
+  <p>The VibeRounds project and its creator retain responsibility for the project, its implementation and any claims made about its capabilities.</p>
+  <p>This article is for research and discussion. It is not medical advice, a clinical validation report, a regulatory assessment or a claim of production readiness. Refer to each repository's current code, tracker, tests and limitations for implementation status.</p>
+  <p><a href="https://avi33tbtt.github.io/">Project home</a> · <a href="https://github.com/avi33tbtt">GitHub profile</a></p>
+</footer>
+</div>
+</body>
+</html>
