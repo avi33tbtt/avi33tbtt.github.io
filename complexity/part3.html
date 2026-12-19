@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Putting the Patient-Centred Module to Work — Part 3</title>
+<meta name="claude:search" content="Blog post, Part 3 of a series on clinical intelligence. A worked example of a patient-centred complexity prompt module run on a public e-log case of a 15-year-old with fatigue and giddiness and documented iron deficiency anaemia. Shows blank whole-person dimensions, documented versus hypothesised interactions, timeline gaps, and limits.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;600;700&amp;display=swap">
+<style>
+:root{--bg:#f6f8f7;--surface:#fff;--ink:#17232b;--muted:#5b6a72;--line:#d8e1de;--ebm:#0f7c7a;--cx:#5b7d12;--ai:#1f4e9c;--navy:#17324d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171c;--surface:#16222a;--ink:#e6eeee;--muted:#9fb0b4;--line:#2a3a42;--ebm:#4fc3bf;--cx:#a5c85a;--ai:#7fa8ee;--navy:#0b2236}}
+:root[data-theme="dark"]{--bg:#0f171c;--surface:#16222a;--ink:#e6eeee;--muted:#9fb0b4;--line:#2a3a42;--ebm:#4fc3bf;--cx:#a5c85a;--ai:#7fa8ee;--navy:#0b2236}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 'Newsreader',Georgia,serif}
+h1,h2,h3,.ui{font-family:'Public Sans',system-ui,sans-serif}
+a{color:var(--ai)}
+header.hero{background:var(--navy);color:#fff;padding:56px 20px 44px}
+.wrap{max-width:720px;margin:0 auto}.wide{max-width:1000px;margin:0 auto}
+.hero .wrap{max-width:860px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 14px;font-weight:700}
+.hero p{margin:0;color:#c9d9e2;font-size:20px}
+.hero .by{margin-top:22px;font:600 14px 'Public Sans',sans-serif;color:#9fc3d6}
+.badge{display:inline-block;font:600 13px 'Public Sans',sans-serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:99px}
+nav.series{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav.series .in{max-width:1000px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+nav.series a{white-space:nowrap;font:600 14px 'Public Sans',sans-serif;text-decoration:none;color:var(--muted);padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
+nav.series a.on{background:var(--ebm);border-color:var(--ebm);color:#fff}
+nav.series a.soon{opacity:.55}
+main{padding:40px 20px 20px}
+main p{margin:0 0 1.15em}
+h2{font-size:28px;line-height:1.25;margin:2em 0 .5em}
+h3{font-size:20px;margin:1.4em 0 .3em}
+.lede{font-size:23px;line-height:1.55}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.4em 0}
+.card{background:var(--surface);border:1px solid var(--line);border-top-width:5px;border-radius:6px;padding:18px 20px}
+.card.s{border-top-color:var(--ai)}.card.p{border-top-color:var(--cx)}
+.card h3{margin:0 0 2px;font-size:19px}.card .tag{font:600 13.5px 'Public Sans',sans-serif;color:var(--muted);margin:0 0 8px}
+.card ul{margin:8px 0;padding-left:1.1em;font-size:16.5px;line-height:1.5}.card li{margin-bottom:.25em}
+.card .cq{font-style:italic;font-size:16.5px;line-height:1.5;margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.merge{background:var(--navy);color:#fff;border-radius:6px;padding:14px 20px;text-align:center;font:600 16px/1.45 'Public Sans',sans-serif;margin-bottom:1.6em}
+.tablewrap{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font:15.5px/1.5 'Public Sans',sans-serif;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:rgba(15,124,122,.1)}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.4em 0}
+.dim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cx);padding:12px 14px;border-radius:4px;font:15px/1.5 'Public Sans',sans-serif}
+.dim b{display:block;font-size:16px;margin-bottom:2px}.dim span{color:var(--muted)}
+.dims.core .dim{border-left-color:var(--ebm)}
+.loop{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.45 'Public Sans',sans-serif}
+.loop li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:0 0 22px;position:relative}
+.loop li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);color:var(--muted);font-size:18px}
+.loop li:last-child{border-style:dashed}
+blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:4px solid var(--ebm);font-size:22px;font-style:italic}
+.facets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.4em 0}
+.facet{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;font:15px/1.5 'Public Sans',sans-serif}
+.facet h3{margin:0 0 4px;font-size:16px}.facet.t{border-color:var(--ai)}
+.note{font:15px/1.55 'Public Sans',sans-serif;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:2em 0}
+ul{padding-left:1.2em}li{margin-bottom:.45em}
+.next{margin:2.4em 0;padding:22px;border-radius:8px;background:var(--navy);color:#fff}
+.next h3{margin:0 0 6px;color:#fff}.next p{margin:0;color:#c9d9e2;font-size:17px}
+.cite{font:15px/1.6 'Public Sans',sans-serif;border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}
+.cite p{margin:0 0 .6em}
+footer{font:13.5px/1.6 'Public Sans',sans-serif;color:var(--muted);text-align:center;padding:30px 20px 50px}
+@media(max-width:700px){body{font-size:18px}.two,.facets,.dims{grid-template-columns:1fr}h2{font-size:24px}}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word;overflow-x:hidden}
+img{max-width:100%}
+nav.series .in{-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
+nav.series .in::-webkit-scrollbar{display:none}
+nav.series a{min-height:40px;display:inline-flex;align-items:center;scroll-snap-align:start}
+nav.series a.on{position:relative}
+@media(max-width:900px){.dims{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ body{font-size:17.5px;line-height:1.65}
+ header.hero{padding:34px 18px 28px}
+ .hero h1{font-size:27px;line-height:1.2}
+ .hero p{font-size:17.5px}
+ .hero .by{font-size:13px;line-height:1.5}
+ main{padding:26px 16px 10px}
+ .lede{font-size:20px;line-height:1.5}
+ h2{font-size:22px;margin-top:1.7em}
+ h3{font-size:18px}
+ blockquote{font-size:19px;padding-left:14px}
+ figure{padding:0;margin:1.6em -8px}
+ figure .frame{padding:6px;border-radius:6px}
+ .card,.facet,.dim,.pillar,.keys,.note{padding-left:14px;padding-right:14px}
+ .dims{grid-template-columns:1fr}
+ .part{padding:16px 16px}.part h2{font-size:20px}
+ .next{padding:16px}.cite{font-size:14px}
+ .tablewrap{overflow:visible}
+ table.stack,table.stack thead,table.stack tbody,table.stack tr,table.stack td{display:block;min-width:0;width:100%}
+ table.stack thead{position:absolute;left:-9999px}
+ table.stack tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;overflow:hidden}
+ table.stack td{border:0;border-bottom:1px solid var(--line);padding:8px 12px}
+ table.stack td:first-child{background:rgba(15,124,122,.1);font-weight:700}
+ table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:1px}
+ table.stack td:last-child{border-bottom:0}
+}
+.zclose{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:30;display:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#111;font:700 15px 'Public Sans',sans-serif}
+.zoom.open~.zclose{display:block}
+.hint{display:none}
+@media(max-width:700px){.hint{display:block;font:13px/1.4 'Public Sans',sans-serif;color:#cfe;text-align:center;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.4em 0}
+.three .card{border-top-color:var(--ebm)}.three .card p{margin:0;font-size:16px;line-height:1.5}
+.warn{background:#fff6e0;border:1px solid #e2b24a;border-left-width:5px;border-radius:6px;padding:14px 16px;margin:1.6em 0;font:15.5px/1.55 'Public Sans',sans-serif;color:#2b2411}
+.warn b{display:block;margin-bottom:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn{background:#2b2411;border-color:#8a6d1f;color:#f1e6c8}}
+:root[data-theme="dark"] .warn{background:#2b2411;border-color:#8a6d1f;color:#f1e6c8}
+.turns{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.5 'Public Sans',sans-serif;counter-reset:t}
+.turns li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ebm);border-radius:6px;padding:10px 14px;margin:0 0 10px;counter-increment:t}
+.turns li::before{content:"Turn " counter(t);display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.turns b{font-weight:600}
+@media(max-width:700px){.three{grid-template-columns:1fr}}
+
+.dimgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.4em 0;font:15px/1.45 'Public Sans',sans-serif}
+.dimgrid div{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cx);border-radius:4px;padding:10px 14px}
+.dimgrid div.blank{border-left-color:#c9a13b;border-style:dashed;border-left-style:solid}
+.dimgrid b{display:block}.dimgrid span{color:var(--muted)}
+.tl{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.5 'Public Sans',sans-serif;border-left:3px solid var(--ebm);margin-left:6px}
+.tl li{padding:0 0 14px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--ebm)}
+.tl b{display:block}.tl span{color:var(--muted)}
+.tag{display:inline-block;font:600 12.5px 'Public Sans',sans-serif;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-right:4px;color:var(--muted)}
+@media(max-width:700px){.dimgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="badge">Part 3 · Worked example</span>
+<h1>Putting the Patient-Centred Module to Work: A 15-Year-Old with Fatigue and Giddiness</h1>
+<p>On paper this case is simple. Running it through the complexity module showed how much was missing from the record.</p>
+<div class="by">By Dr. Avinash Kumar Gupta (Vibe Rounds) · Series: Complexity and Integration in Patient-Centred Care</div>
+</div></header>
+<nav class="series" aria-label="Series"><div class="in">
+<a href="index.html">Index</a>
+<a href="part1.html">Part 1 · Clinical Intelligence</a>
+<a href="part2.html">Part 2 · Studying Clinical Complexity</a>
+<a href="part3.html" class="on" aria-current="page">Part 3 · Putting the Module to Work</a>
+<a href="part4.html">Part 4 · Evidence, Technology and Setting</a>
+</div></nav>
+<main>
+<div class="wrap">
+<p class="lede">The case already has a diagnosis, iron deficiency anaemia, and a treatment, oral iron. That makes it a good test of a complexity module, because the real question is not what the label is. It is what the record leaves out about the girl behind it.</p>
+
+<p>This part applies <a href="https://github.com/avi33tbtt/avi33tbtt.github.io/blob/master/Prompts/Module-PCC-Patient-Centred-Complexity-Analysis.md" rel="noopener">Module PCC, Patient-Centred Complexity Analysis</a> to a public e-log case. The case is described in a <a href="https://sruthi995.blogspot.com/2021/04/a-15yr-old-female-came-with-complaints.html" rel="noopener">learning-portfolio blog post</a> that carries no name or location. The <a href="PCC_analysis_15F_fatigue.html">full output of the run</a> is available alongside this article.</p>
+
+<div class="warn"><b>A learning exercise, not clinical advice</b>This is an educational reading of a published case. It does not diagnose, recommend treatment or comment on how this patient was actually managed. Anything with real-patient implications belongs with a supervising clinician.</div>
+
+<h2>The case in brief</h2>
+<p>A 15-year-old schoolgirl in the 9th standard came with five to six months of easy tiredness and giddiness on exertion. The giddiness lasts two to three minutes and settles with rest. She also has generalised weakness, and had a low-grade fever for two to three days about ten days earlier.</p>
+<p>She had a blood transfusion six years ago for low haemoglobin. Her diet is mixed, her appetite is good and she does not eat non-food substances. Menarche was at 12 with regular cycles, and her periods have been irregular for the past year, with no heavy bleeding. On examination she had marked pallor and koilonychia, with normal vital signs. The record gives a diagnosis of microcytic hypochromic, iron deficiency anaemia, treated with oral iron twice daily.</p>
+
+<h2>How the run was done</h2>
+<p>The module is designed as a Socratic conversation, one question at a time. Here it was run in a single pass over the written record. The questions the AI would have asked became open items for the reader, and unanswered areas were marked “not yet asked”. The blog post’s lab results are images that could not be read as text, so no laboratory values were used and none were invented.</p>
+
+<h2>What the module brought out</h2>
+
+<h3>1. A labelled diagnosis can close the question too early</h3>
+<p>The module’s clinical step asks what is uncertain, and it advises that when a diagnosis is already named, “uncertainty” should mean what remains unexplained about the course. Here that is a lot. Nothing in the record says why the iron deficiency began early enough to need a transfusion at around age nine, what was found then, or whether iron was given afterwards.</p>
+<p>The AI’s first five questions followed from that. What do the labs show? Why was she transfused? Is there a family history? What matters most to her? What happened after treatment started?</p>
+
+<h3>2. Half the person was blank</h3>
+<p>Of the six whole-person dimensions, the record describes the biological one well. The rest are thin or absent.</p>
+<div class="dimgrid">
+<div><b>Biological</b><span>Pallor, koilonychia, menstrual change, past transfusion</span></div>
+<div><b>Healthcare relationship</b><span>Seen in a teaching setting; consent stated; follow-up unknown</span></div>
+<div><b>Social</b><span>Schoolgirl; household and meals not recorded</span></div>
+<div class="blank"><b>Psychological</b><span>Not described. Not yet asked.</span></div>
+<div class="blank"><b>Meaning-making</b><span>Not described. What she and her family think caused it, and what they fear.</span></div>
+<div class="blank"><b>Environmental</b><span>Not described. Food access, water, distance to care.</span></div>
+</div>
+<p>The run ended with a pointed observation: her own voice is the least represented in the record. She may feel well enough to attend school with a low haemoglobin, or feel very unwell with moderate values. Tests alone cannot tell us which.</p>
+
+<h3>3. Documented, or only a hypothesis?</h3>
+<p>The interaction step forces every link to carry a label. Only one of six possible interactions was documented in the case: that anaemia reduces her capacity to do work. The others were hypotheses.</p>
+<p>The diet link shows why labels matter. The blog’s discussion stresses how plant-based iron is poorly absorbed. Yet this girl’s diet is recorded as mixed. How that discussion applies to her is a hypothesis, not a finding.</p>
+<ul>
+<li><span class="tag">hypothesis</span>Menstrual blood loss may affect iron stores, and low iron may affect cycles. The record notes no heavy bleeding.</li>
+<li><span class="tag">hypothesis</span>An early transfusion may have treated the low haemoglobin but not its cause.</li>
+<li><span class="tag">hypothesis</span>Twice-daily tablets may depend on tolerance, cost and the school routine. Adherence is not recorded.</li>
+</ul>
+
+<h3>4. The timeline has holes, and order matters</h3>
+<ul class="tl">
+<li><b>About six years before the post<span> · estimated</span></b><span>Blood transfusion for low haemoglobin. Reason and afterwards: not recorded.</span></li>
+<li><b>Age 12</b><span>Menarche. Cycles regular for some time.</span></li>
+<li><b>About a year before presentation</b><span>Cycles become irregular, five days of bleeding, no clots.</span></li>
+<li><b>Five to six months before</b><span>Tiredness and giddiness on exertion begin.</span></li>
+<li><b>About ten days before</b><span>Two to three days of low-grade fever, settled with medication.</span></li>
+<li><b>6 April 2021</b><span>Presentation, diagnosis, treatment started. Outcome: not recorded.</span></li>
+</ul>
+<p>The transfusion date comes from “six years ago”, not a recorded date, and the record has no follow-up. The module also made the order of events a question: the menstrual change came before the fatigue, and that could change how the two are read.</p>
+
+<h3>5. Feedback loops as lenses, not predictions</h3>
+<p>The optional systems step drew three candidate loops, each labelled by how well the record supports it. One example is low iron causing tiredness, which leaves less energy to prepare or eat iron-rich food, which lowers intake. Two were speculative. One, linking irregular periods, possible iron loss, anaemia and cycle changes, was supported only in its first and last links. None predicts an outcome.</p>
+
+<h3>6. Questions for the care team</h3>
+<p>The module ends the analysis with questions to ask, not answers to give. For example:</p>
+<ul>
+<li>“What has been done to look for the cause of the iron deficiency, apart from diet?”</li>
+<li>“She needed a transfusion as a child. Does that change how closely we follow her?”</li>
+<li>“How do we balance treating the anaemia with her school schedule and privacy as an adolescent?”</li>
+<li>“What does she understand about her illness, and what worries her most?”</li>
+</ul>
+
+<h3>7. The audit turned back on the reader</h3>
+<p>The final steps are written to challenge the learner, not to be answered by the AI. They flagged two biases at work in this very run: anchoring on the documented diagnosis, and a pull toward a nutritional explanation because the post’s discussion stresses it. The AI also admitted that its report follows the case’s own framing and may sound more certain than the data allows.</p>
+
+<h2>What this example shows</h2>
+<ul>
+<li><strong>Blank cells are findings.</strong> Three of six dimensions had nothing recorded, and that gap says something about the record.</li>
+<li><strong>Labels discipline thinking.</strong> Marking each statement as documented, hypothesis or unknown stops a plausible story from turning into a fact.</li>
+<li><strong>Time is part of the case.</strong> A timeline exposes missing dates and raises questions about sequence.</li>
+<li><strong>The patient’s voice has to be asked for.</strong> No amount of analysis of the record can supply it.</li>
+</ul>
+
+<h2>Limits</h2>
+<div class="note">This is a single case and a single, non-interactive run. No outcome or follow-up is recorded, the lab images were not read, and the module has not been tested or peer-reviewed. The run shows how the prompts behave on a case. It does not show that they improve learning or care.</div>
+
+<h2>Try it yourself</h2>
+<p>Take a case from your own e-log, de-identify it, and run <a href="https://github.com/avi33tbtt/avi33tbtt.github.io/blob/master/Prompts/Module-PCC-Patient-Centred-Complexity-Analysis.md" rel="noopener">Module PCC</a> as an interactive session, one question at a time. Before reading the AI’s summary, write down three things the patient might say matters to her or him, then check them with the patient or the team.</p>
+
+<div class="cite">
+<p><strong>How to cite:</strong> Vibe Rounds (2026). <em>Putting the Patient-Centred Module to Work: A 15-Year-Old with Fatigue and Giddiness — Part 3.</em> Series: Complexity and Integration in Patient-Centred Care.</p>
+</div>
+</div>
+</main>
+<footer>Part 3 of an ongoing series · For educational use only, not a clinical decision tool</footer>
+</body>
+</html>
