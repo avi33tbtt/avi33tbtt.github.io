@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clinical Intelligence Series — Index</title>
+<meta name="claude:search" content="Index page of a blog series on clinical intelligence: evidence-based medicine, complexity science and informatics/AI around the patient. Lists each part with a summary and link, and a citation block.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;600;700&amp;display=swap">
+<style>
+:root{--bg:#f6f8f7;--surface:#fff;--ink:#17232b;--muted:#5b6a72;--line:#d8e1de;--ebm:#0f7c7a;--cx:#5b7d12;--ai:#1f4e9c;--navy:#17324d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171c;--surface:#16222a;--ink:#e6eeee;--muted:#9fb0b4;--line:#2a3a42;--ebm:#4fc3bf;--cx:#a5c85a;--ai:#7fa8ee;--navy:#0b2236}}
+:root[data-theme="dark"]{--bg:#0f171c;--surface:#16222a;--ink:#e6eeee;--muted:#9fb0b4;--line:#2a3a42;--ebm:#4fc3bf;--cx:#a5c85a;--ai:#7fa8ee;--navy:#0b2236}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 'Newsreader',Georgia,serif}
+h1,h2,h3,.ui{font-family:'Public Sans',system-ui,sans-serif}
+a{color:var(--ai)}
+header.hero{background:var(--navy);color:#fff;padding:56px 20px 44px}
+.wrap{max-width:720px;margin:0 auto}.wide{max-width:1000px;margin:0 auto}
+.hero .wrap{max-width:860px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 14px;font-weight:700}
+.hero p{margin:0;color:#c9d9e2;font-size:20px}
+.hero .by{margin-top:22px;font:600 14px 'Public Sans',sans-serif;color:#9fc3d6}
+.badge{display:inline-block;font:600 13px 'Public Sans',sans-serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:99px}
+nav.series{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav.series .in{max-width:1000px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+nav.series a{white-space:nowrap;font:600 14px 'Public Sans',sans-serif;text-decoration:none;color:var(--muted);padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
+nav.series a.on{background:var(--ebm);border-color:var(--ebm);color:#fff}
+nav.series a.soon{opacity:.55}
+main{padding:40px 20px 20px}
+main p{margin:0 0 1.15em}
+h2{font-size:28px;line-height:1.25;margin:2em 0 .5em}
+h3{font-size:20px;margin:1.4em 0 .3em}
+.lede{font-size:23px;line-height:1.55}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.4em 0}
+.card{background:var(--surface);border:1px solid var(--line);border-top-width:5px;border-radius:6px;padding:18px 20px}
+.card.s{border-top-color:var(--ai)}.card.p{border-top-color:var(--cx)}
+.card h3{margin:0 0 2px;font-size:19px}.card .tag{font:600 13.5px 'Public Sans',sans-serif;color:var(--muted);margin:0 0 8px}
+.card ul{margin:8px 0;padding-left:1.1em;font-size:16.5px;line-height:1.5}.card li{margin-bottom:.25em}
+.card .cq{font-style:italic;font-size:16.5px;line-height:1.5;margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.merge{background:var(--navy);color:#fff;border-radius:6px;padding:14px 20px;text-align:center;font:600 16px/1.45 'Public Sans',sans-serif;margin-bottom:1.6em}
+.tablewrap{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font:15.5px/1.5 'Public Sans',sans-serif;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:rgba(15,124,122,.1)}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.4em 0}
+.dim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cx);padding:12px 14px;border-radius:4px;font:15px/1.5 'Public Sans',sans-serif}
+.dim b{display:block;font-size:16px;margin-bottom:2px}.dim span{color:var(--muted)}
+.dims.core .dim{border-left-color:var(--ebm)}
+.loop{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.45 'Public Sans',sans-serif}
+.loop li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:0 0 22px;position:relative}
+.loop li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);color:var(--muted);font-size:18px}
+.loop li:last-child{border-style:dashed}
+blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:4px solid var(--ebm);font-size:22px;font-style:italic}
+.facets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.4em 0}
+.facet{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;font:15px/1.5 'Public Sans',sans-serif}
+.facet h3{margin:0 0 4px;font-size:16px}.facet.t{border-color:var(--ai)}
+.note{font:15px/1.55 'Public Sans',sans-serif;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:2em 0}
+ul{padding-left:1.2em}li{margin-bottom:.45em}
+.next{margin:2.4em 0;padding:22px;border-radius:8px;background:var(--navy);color:#fff}
+.next h3{margin:0 0 6px;color:#fff}.next p{margin:0;color:#c9d9e2;font-size:17px}
+.cite{font:15px/1.6 'Public Sans',sans-serif;border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}
+.cite p{margin:0 0 .6em}
+footer{font:13.5px/1.6 'Public Sans',sans-serif;color:var(--muted);text-align:center;padding:30px 20px 50px}
+@media(max-width:700px){body{font-size:18px}.two,.facets,.dims{grid-template-columns:1fr}h2{font-size:24px}}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+
+.part{display:block;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ebm);border-radius:6px;padding:20px 24px;margin:0 0 20px;text-decoration:none;color:var(--ink)}
+.part:hover,.part:focus-visible{border-left-color:var(--ai)}
+.part .k{font:600 13.5px 'Public Sans',sans-serif;color:var(--muted)}
+.part h2{margin:4px 0 8px;font-size:23px}.part p{margin:0 0 10px;font-size:17px;line-height:1.55}
+.part .go{font:600 15px 'Public Sans',sans-serif;color:var(--ai)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.tags span{font:13px 'Public Sans',sans-serif;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted)}
+.about{font-size:18px}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word;overflow-x:hidden}
+img{max-width:100%}
+nav.series .in{-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
+nav.series .in::-webkit-scrollbar{display:none}
+nav.series a{min-height:40px;display:inline-flex;align-items:center;scroll-snap-align:start}
+nav.series a.on{position:relative}
+@media(max-width:900px){.dims{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ body{font-size:17.5px;line-height:1.65}
+ header.hero{padding:34px 18px 28px}
+ .hero h1{font-size:27px;line-height:1.2}
+ .hero p{font-size:17.5px}
+ .hero .by{font-size:13px;line-height:1.5}
+ main{padding:26px 16px 10px}
+ .lede{font-size:20px;line-height:1.5}
+ h2{font-size:22px;margin-top:1.7em}
+ h3{font-size:18px}
+ blockquote{font-size:19px;padding-left:14px}
+ figure{padding:0;margin:1.6em -8px}
+ figure .frame{padding:6px;border-radius:6px}
+ .card,.facet,.dim,.pillar,.keys,.note{padding-left:14px;padding-right:14px}
+ .dims{grid-template-columns:1fr}
+ .part{padding:16px 16px}.part h2{font-size:20px}
+ .next{padding:16px}.cite{font-size:14px}
+ .tablewrap{overflow:visible}
+ table.stack,table.stack thead,table.stack tbody,table.stack tr,table.stack td{display:block;min-width:0;width:100%}
+ table.stack thead{position:absolute;left:-9999px}
+ table.stack tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;overflow:hidden}
+ table.stack td{border:0;border-bottom:1px solid var(--line);padding:8px 12px}
+ table.stack td:first-child{background:rgba(15,124,122,.1);font-weight:700}
+ table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:1px}
+ table.stack td:last-child{border-bottom:0}
+}
+.zclose{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:30;display:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#111;font:700 15px 'Public Sans',sans-serif}
+.zoom.open~.zclose{display:block}
+.hint{display:none}
+@media(max-width:700px){.hint{display:block;font:13px/1.4 'Public Sans',sans-serif;color:#cfe;text-align:center;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="badge">Vibe Rounds series</span>
+<h1>Clinical Intelligence: Complexity and Integration in Patient-Centred Care</h1>
+<p>A reading order for a series on bringing evidence, patient context and computation together around the patient.</p>
+<div class="by">By Dr. Avinash Kumar Gupta (Vibe Rounds)</div>
+</div></header>
+<nav class="series" aria-label="Series"><div class="in">
+<a href="index.html" class="on" aria-current="page">Index</a>
+<a href="part1.html">Part 1 · Clinical Intelligence</a>
+<a href="part2.html">Part 2 · Studying Clinical Complexity</a>
+<a href="part3.html">Part 3 · Putting the Module to Work</a>
+<a href="part4.html">Part 4 · Evidence, Technology and Setting</a>
+<a href="part5.html">Part 5 · Systems Engineering</a>
+<a href="part6.html">Part 6 · Bringing It Together</a>
+<a href="part7.html">Part 7 · Closing Reflection</a>
+</div></nav>
+<main><div class="wrap">
+<p class="about"><strong>About this series:</strong> Each part takes one piece of a single map linking evidence-based medicine (knowledge), complexity (context) and informatics and AI (computation). Read them in order. This series has seven parts.</p>
+
+<a class="part" href="part1.html"><div class="k">Part 1 · Foundation</div>
+<h2>Clinical Intelligence: Evidence, Context and AI</h2>
+<p>Introduces the full map and the three pillars, the triangle that connects them, the EBM triangle and the data-to-wisdom pathway, with the patient at the centre.</p>
+<div class="tags"><span>EBM</span><span>Complexity</span><span>Informatics and AI</span></div>
+<span class="go">Read Part 1 →</span></a>
+
+<a class="part" href="part2.html"><div class="k">Part 2 · The complexity pillar</div>
+<h2>Studying Clinical Complexity: Two Complementary Approaches</h2>
+<p>Sets a patient-centred approach beside a systems-science approach, looks at what complexity means in one patient and over time, and redesigns the complexity pillar with six facets.</p>
+<div class="tags"><span>Patient journey</span><span>Multimorbidity</span><span>Systems science</span></div>
+<span class="go">Read Part 2 →</span></a>
+
+<a class="part" href="part3.html"><div class="k">Part 3 · Worked example</div>
+<h2>Putting the Patient-Centred Module to Work: A 15-Year-Old with Fatigue and Giddiness</h2>
+<p>Runs the complexity prompt module on a public case with a documented diagnosis, and shows what the record leaves out: blank whole-person dimensions, untested hypotheses and gaps in the timeline.</p>
+<div class="tags"><span>Prompt module</span><span>Worked example</span><span>Whole person</span></div>
+<span class="go">Read Part 3 →</span></a>
+
+<a class="part" href="part4.html"><div class="k">Part 4 · Evidence, technology and setting</div>
+<h2>Evidence, Technology and Setting: Mapping Help for the Same Patient</h2>
+<p>Runs a second prompt module on the same patient: which evidence matters, which information tools and AI could help, and what is realistic for her resource setting.</p>
+<div class="tags"><span>Prompt module</span><span>EBM</span><span>Health IT and AI</span><span>Resource setting</span></div>
+<span class="go">Read Part 4 →</span></a>
+
+<a class="part" href="part5.html"><div class="k">Part 5 · Systems engineering in healthcare</div>
+<h2>Systems Engineering in Healthcare: What It Is and Where the Series Already Used It</h2>
+<p>Surveys ten families of systems engineering tools used in health care, shows where Parts 1 to 4 had already borrowed their ideas, and sketches three of them for the same patient.</p>
+<div class="tags"><span>Systems engineering</span><span>Toolbox</span><span>Loops and failure modes</span></div>
+<span class="go">Read Part 5 →</span></a>
+
+<a class="part" href="part6.html"><div class="k">Part 6 · Synthesis</div>
+<h2>Bringing the Map Together: One Patient, Five Lenses</h2>
+<p>Puts the findings of Parts 2 to 5 side by side, draws one integrated view of the case, sets out a repeatable sequence of steps, and states what the series did not show.</p>
+<div class="tags"><span>Synthesis</span><span>Integrated view</span><span>Limits</span></div>
+<span class="go">Read Part 6 →</span></a>
+
+<a class="part" href="part7.html"><div class="k">Part 7 · Closing reflection</div>
+<h2>Knowing a Person: Bringing Evidence, Context and Computation Together</h2>
+<p>A closing blog post that sets the modules and tools aside and reads the series map from the centre outwards: three kinds of knowledge, the patient as integrator, integration as a loop, many kinds of complexity around one patient, and five habits.</p>
+<div class="tags"><span>Integration</span><span>Patient-centred</span><span>Reflection</span></div>
+<span class="go">Read Part 7 →</span></a>
+
+<div class="note">Part 7 is the final part. The series is complete.</div>
+
+<h2>Citing this series</h2>
+<div class="cite"><p>Vibe Rounds (2026). <em>Clinical Intelligence: Complexity and Integration in Patient-Centred Care.</em> Series index.</p></div>
+</div></main>
+<footer>Vibe Rounds · For educational use only, not a clinical decision tool</footer>
+</body>
+</html>

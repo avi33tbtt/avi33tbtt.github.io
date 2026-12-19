@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Systems Engineering in Healthcare — Part 5</title>
+<meta name="claude:search" content="Blog post, Part 5 of a series on clinical intelligence. An orientation to systems engineering in healthcare: boundaries and requirements, process mapping, human factors and work-system models, failure mode analysis, system dynamics, queueing and simulation, resilience engineering, interoperability and continuous improvement. Shows where Parts 1 to 4 already used these ideas and sketches three of them for one adolescent with iron deficiency anaemia. Qualitative, educational, not a clinical tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;600;700&amp;display=swap">
+<style>
+:root{--bg:#f6f8f7;--surface:#fff;--ink:#17232b;--muted:#5b6a72;--line:#d8e1de;--ebm:#0f7c7a;--cx:#5b7d12;--ai:#1f4e9c;--navy:#17324d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171c;--surface:#16222a;--ink:#e6eeee;--muted:#9fb0b4;--line:#2a3a42;--ebm:#4fc3bf;--cx:#a5c85a;--ai:#7fa8ee;--navy:#0b2236}}
+:root[data-theme="dark"]{--bg:#0f171c;--surface:#16222a;--ink:#e6eeee;--muted:#9fb0b4;--line:#2a3a42;--ebm:#4fc3bf;--cx:#a5c85a;--ai:#7fa8ee;--navy:#0b2236}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 'Newsreader',Georgia,serif}
+h1,h2,h3,.ui{font-family:'Public Sans',system-ui,sans-serif}
+a{color:var(--ai)}
+header.hero{background:var(--navy);color:#fff;padding:56px 20px 44px}
+.wrap{max-width:720px;margin:0 auto}.wide{max-width:1000px;margin:0 auto}
+.hero .wrap{max-width:860px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 14px;font-weight:700}
+.hero p{margin:0;color:#c9d9e2;font-size:20px}
+.hero .by{margin-top:22px;font:600 14px 'Public Sans',sans-serif;color:#9fc3d6}
+.badge{display:inline-block;font:600 13px 'Public Sans',sans-serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:99px}
+nav.series{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav.series .in{max-width:1000px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+nav.series a{white-space:nowrap;font:600 14px 'Public Sans',sans-serif;text-decoration:none;color:var(--muted);padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
+nav.series a.on{background:var(--ebm);border-color:var(--ebm);color:#fff}
+nav.series a.soon{opacity:.55}
+main{padding:40px 20px 20px}
+main p{margin:0 0 1.15em}
+h2{font-size:28px;line-height:1.25;margin:2em 0 .5em}
+h3{font-size:20px;margin:1.4em 0 .3em}
+.lede{font-size:23px;line-height:1.55}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.4em 0}
+.card{background:var(--surface);border:1px solid var(--line);border-top-width:5px;border-radius:6px;padding:18px 20px}
+.card.s{border-top-color:var(--ai)}.card.p{border-top-color:var(--cx)}
+.card h3{margin:0 0 2px;font-size:19px}.card .tag{font:600 13.5px 'Public Sans',sans-serif;color:var(--muted);margin:0 0 8px}
+.card ul{margin:8px 0;padding-left:1.1em;font-size:16.5px;line-height:1.5}.card li{margin-bottom:.25em}
+.card .cq{font-style:italic;font-size:16.5px;line-height:1.5;margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.merge{background:var(--navy);color:#fff;border-radius:6px;padding:14px 20px;text-align:center;font:600 16px/1.45 'Public Sans',sans-serif;margin-bottom:1.6em}
+.tablewrap{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font:15.5px/1.5 'Public Sans',sans-serif;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:rgba(15,124,122,.1)}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.4em 0}
+.dim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cx);padding:12px 14px;border-radius:4px;font:15px/1.5 'Public Sans',sans-serif}
+.dim b{display:block;font-size:16px;margin-bottom:2px}.dim span{color:var(--muted)}
+.dims.core .dim{border-left-color:var(--ebm)}
+.loop{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.45 'Public Sans',sans-serif}
+.loop li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:0 0 22px;position:relative}
+.loop li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);color:var(--muted);font-size:18px}
+.loop li:last-child{border-style:dashed}
+blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:4px solid var(--ebm);font-size:22px;font-style:italic}
+.facets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.4em 0}
+.facet{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;font:15px/1.5 'Public Sans',sans-serif}
+.facet h3{margin:0 0 4px;font-size:16px}.facet.t{border-color:var(--ai)}
+.note{font:15px/1.55 'Public Sans',sans-serif;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:2em 0}
+ul{padding-left:1.2em}li{margin-bottom:.45em}
+.next{margin:2.4em 0;padding:22px;border-radius:8px;background:var(--navy);color:#fff}
+.next h3{margin:0 0 6px;color:#fff}.next p{margin:0;color:#c9d9e2;font-size:17px}
+.cite{font:15px/1.6 'Public Sans',sans-serif;border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}
+.cite p{margin:0 0 .6em}
+footer{font:13.5px/1.6 'Public Sans',sans-serif;color:var(--muted);text-align:center;padding:30px 20px 50px}
+@media(max-width:700px){body{font-size:18px}.two,.facets,.dims{grid-template-columns:1fr}h2{font-size:24px}}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word;overflow-x:hidden}
+img{max-width:100%}
+nav.series .in{-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
+nav.series .in::-webkit-scrollbar{display:none}
+nav.series a{min-height:40px;display:inline-flex;align-items:center;scroll-snap-align:start}
+nav.series a.on{position:relative}
+@media(max-width:900px){.dims{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ body{font-size:17.5px;line-height:1.65}
+ header.hero{padding:34px 18px 28px}
+ .hero h1{font-size:27px;line-height:1.2}
+ .hero p{font-size:17.5px}
+ .hero .by{font-size:13px;line-height:1.5}
+ main{padding:26px 16px 10px}
+ .lede{font-size:20px;line-height:1.5}
+ h2{font-size:22px;margin-top:1.7em}
+ h3{font-size:18px}
+ blockquote{font-size:19px;padding-left:14px}
+ figure{padding:0;margin:1.6em -8px}
+ figure .frame{padding:6px;border-radius:6px}
+ .card,.facet,.dim,.pillar,.keys,.note{padding-left:14px;padding-right:14px}
+ .dims{grid-template-columns:1fr}
+ .part{padding:16px 16px}.part h2{font-size:20px}
+ .next{padding:16px}.cite{font-size:14px}
+ .tablewrap{overflow:visible}
+ table.stack,table.stack thead,table.stack tbody,table.stack tr,table.stack td{display:block;min-width:0;width:100%}
+ table.stack thead{position:absolute;left:-9999px}
+ table.stack tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;overflow:hidden}
+ table.stack td{border:0;border-bottom:1px solid var(--line);padding:8px 12px}
+ table.stack td:first-child{background:rgba(15,124,122,.1);font-weight:700}
+ table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:1px}
+ table.stack td:last-child{border-bottom:0}
+}
+.zclose{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:30;display:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#111;font:700 15px 'Public Sans',sans-serif}
+.zoom.open~.zclose{display:block}
+.hint{display:none}
+@media(max-width:700px){.hint{display:block;font:13px/1.4 'Public Sans',sans-serif;color:#cfe;text-align:center;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.4em 0}
+.three .card{border-top-color:var(--ebm)}.three .card p{margin:0;font-size:16px;line-height:1.5}
+.warn{background:#fff6e0;border:1px solid #e2b24a;border-left-width:5px;border-radius:6px;padding:14px 16px;margin:1.6em 0;font:15.5px/1.55 'Public Sans',sans-serif;color:#2b2411}
+.warn b{display:block;margin-bottom:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn{background:#2b2411;border-color:#8a6d1f;color:#f1e6c8}}
+:root[data-theme="dark"] .warn{background:#2b2411;border-color:#8a6d1f;color:#f1e6c8}
+.turns{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.5 'Public Sans',sans-serif;counter-reset:t}
+.turns li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ebm);border-radius:6px;padding:10px 14px;margin:0 0 10px;counter-increment:t}
+.turns li::before{content:"Turn " counter(t);display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.turns b{font-weight:600}
+@media(max-width:700px){.three{grid-template-columns:1fr}}
+
+.dimgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.4em 0;font:15px/1.45 'Public Sans',sans-serif}
+.dimgrid div{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cx);border-radius:4px;padding:10px 14px}
+.dimgrid div.blank{border-left-color:#c9a13b;border-style:dashed;border-left-style:solid}
+.dimgrid b{display:block}.dimgrid span{color:var(--muted)}
+.tl{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.5 'Public Sans',sans-serif;border-left:3px solid var(--ebm);margin-left:6px}
+.tl li{padding:0 0 14px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--ebm)}
+.tl b{display:block}.tl span{color:var(--muted)}
+.tag{display:inline-block;font:600 12.5px 'Public Sans',sans-serif;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-right:4px;color:var(--muted)}
+@media(max-width:700px){.dimgrid{grid-template-columns:1fr}}
+
+.ladder{display:grid;gap:12px;margin:1.4em 0;font:15px/1.5 'Public Sans',sans-serif}
+.rung{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;border-left:6px solid var(--ebm)}
+.rung.t2{border-left-color:var(--cx)}.rung.t3{border-left-color:var(--ai)}.rung.t4{border-left-color:var(--navy)}
+.rung h3{margin:0 0 4px;font-size:16.5px}.rung ul{margin:6px 0;padding-left:1.1em}.rung li{margin-bottom:.2em}
+.rung .min{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="badge">Part 5 · Systems engineering in healthcare</span>
+<h1>Systems Engineering in Healthcare: What It Is and Where the Series Already Used It</h1>
+<p>Part 2 named systems science as a toolkit. Part 5 steps back to ask what engineers actually do in health care, and finds that Parts 1 to 4 were already borrowing from them.</p>
+<div class="by">By Dr. Avinash Kumar Gupta (Vibe Rounds) · Series: Complexity and Integration in Patient-Centred Care</div>
+</div></header>
+<nav class="series" aria-label="Series"><div class="in">
+<a href="index.html">Index</a>
+<a href="part1.html">Part 1 · Clinical Intelligence</a>
+<a href="part2.html">Part 2 · Studying Clinical Complexity</a>
+<a href="part3.html">Part 3 · Putting the Module to Work</a>
+<a href="part4.html">Part 4 · Evidence, Technology and Setting</a>
+<a href="part5.html" class="on" aria-current="page">Part 5 · Systems Engineering</a>
+<a href="part6.html">Part 6 · Bringing It Together</a>
+<a href="part7.html">Part 7 · Closing Reflection</a>
+</div></nav>
+<main><div class="wrap">
+<p class="lede">Health care is people, tools, rules and time delays interacting. When it fails, the fault often lies in how the parts fit together, not in any one part.</p>
+<p>That is the territory of systems engineering. So far the series has used its ideas without naming them: loops, boundaries, requirements, hazards, feedback from outcomes. This part names them, shows the wider toolbox that health care has borrowed, and then checks how far the earlier parts already went with the same patient.</p>
+
+<div class="note"><strong>An orientation, not a literature review.</strong> The terms below are standard in the field, but no source was appraised for this series. Check names, dates and claims against the original sources before citing them. Nothing here is clinical advice.</div>
+
+<h2>Why health care borrows from engineering</h2>
+<p>Aircraft, power grids and manufacturing lines are systems where one weak link can spoil a sound design, so engineers developed methods to reason about whole arrangements: what is inside the system, how its parts interact over time, how it fails, and how to know early that it is drifting. Early in the 2000s a joint report from the US Institute of Medicine and National Academy of Engineering argued that health care should partner with engineering in this way. Since then, patient safety, quality improvement and health informatics have all taken up engineering tools.</p>
+<p>Engineering does not replace clinical reasoning. Clinical reasoning asks what is wrong and what to give. Systems engineering asks how the whole arrangement of people, tools and rules behaves, and how it breaks.</p>
+
+<h2>The toolbox in one table</h2>
+<p>These are ten families of tools, grouped by the question each asks. Most of them are used by teams and organisations, not at one bedside.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Tool family</th><th>The question it asks</th><th>Typical use in health care</th></tr></thead>
+<tbody>
+<tr><td>1 · Boundary, stakeholders, requirements</td><td data-l="The question it asks">What is inside the system, who has a stake, and what must “working” mean?</td><td data-l="Typical use in health care">Designing a clinic pathway, a records rollout or a screening programme</td></tr>
+<tr><td>2 · Process mapping and Lean</td><td data-l="The question it asks">Where do steps wait, repeat or add no value?</td><td data-l="Typical use in health care">Emergency department flow, outpatient scheduling, laboratory turnaround</td></tr>
+<tr><td>3 · Human factors and work-system models (for example SEIPS)</td><td data-l="The question it asks">How do people, tasks, tools, organisation and environment shape performance and safety?</td><td data-l="Typical use in health care">Medication safety, device and screen design, workload</td></tr>
+<tr><td>4 · Failure analysis (FMEA, HFMEA, root cause, the Swiss cheese model)</td><td data-l="The question it asks">How can each step fail, what follows, and how would we notice?</td><td data-l="Typical use in health care">Reviewing a process for hazards before harm occurs, and reviewing incidents afterwards</td></tr>
+<tr><td>5 · Feedback and system dynamics</td><td data-l="The question it asks">Which loops and delays produce this behaviour over time?</td><td data-l="Typical use in health care">Chronic disease populations, waiting lists, workforce, epidemics</td></tr>
+<tr><td>6 · Queueing and discrete-event simulation</td><td data-l="The question it asks">How do waits and capacity behave when demand varies?</td><td data-l="Typical use in health care">Bed planning, clinic capacity, vaccination sessions</td></tr>
+<tr><td>7 · Agent-based models and networks</td><td data-l="The question it asks">How do many individuals following simple rules produce group patterns?</td><td data-l="Typical use in health care">Infection spread, care-seeking behaviour, referral networks</td></tr>
+<tr><td>8 · Resilience engineering (Safety-II)</td><td data-l="The question it asks">How does everyday work succeed despite variation, and how do we support that?</td><td data-l="Typical use in health care">Learning from what goes right, building adaptive capacity in teams</td></tr>
+<tr><td>9 · Architecture, interoperability and standards</td><td data-l="The question it asks">How do separate parts exchange information reliably?</td><td data-l="Typical use in health care">HL7 and FHIR, shared terminologies, records that follow the patient</td></tr>
+<tr><td>10 · Continuous improvement and monitoring</td><td data-l="The question it asks">Is the change working, and will we find out soon enough?</td><td data-l="Typical use in health care">Plan-do-study-act cycles, control charts, registries, audit and feedback, learning health systems</td></tr>
+</tbody></table></div>
+
+<p>Two points about the table. First, the families overlap. A hazard review (4) usually starts from a process map (2) and a boundary (1). Second, the tools differ in how much they need. A boundary table needs a pencil. A discrete-event simulation needs data, time and someone who can build it.</p>
+
+<h2>Four levels where the tools are used</h2>
+<div class="dims">
+<div class="dim"><b>The patient</b><span>Journey, loops, interactions. Used as lenses, with care.</span></div>
+<div class="dim"><b>The care process and team</b><span>Process maps, human factors, failure analysis. The most common level.</span></div>
+<div class="dim"><b>The organisation</b><span>Capacity, flow, records, staffing, governance.</span></div>
+<div class="dim"><b>The population and health system</b><span>Epidemic and disease models, screening, policy, supply.</span></div>
+</div>
+<p>This series worked at the first level and touched the second. That matters for how much weight to put on any engineering label we attach to it.</p>
+
+<h2>Where Parts 1 to 4 already used these ideas</h2>
+<p>None of the earlier parts set out to do systems engineering. Looking back, each one used some of its ideas, and the engineering names help show what was and was not done.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Part</th><th>What it did</th><th>The engineering idea underneath</th></tr></thead>
+<tbody>
+<tr><td>1 · The map</td><td data-l="What it did">Joined evidence, context and computation in a loop. Described a seven-step path from data to wisdom, with data quality, governance and human factors as foundations.</td><td data-l="The engineering idea underneath">Closed-loop improvement and monitoring (10). Information architecture and standards (9). Human factors as a foundation (3).</td></tr>
+<tr><td>2 · Complexity</td><td data-l="What it did">Set a patient-centred approach beside systems science. Followed a person over time, with interacting layers and loops. Kept systems tools inside the patient-centred frame.</td><td data-l="The engineering idea underneath">Feedback and system dynamics (5) and agent-based thinking (7) as methods. A work-system way of looking at person and context (3), in spirit only. The six dimensions are the author’s own expansion and are not the SEIPS model.</td></tr>
+<tr><td>3 · Module PCC</td><td data-l="What it did">Listed six whole-person dimensions and marked the blanks. Built a timeline with holes. Labelled every link as documented or hypothesis. Drew loops as lenses, not predictions.</td><td data-l="The engineering idea underneath">Boundary and stakeholder elicitation (1). State history over time. Disciplined causal diagrams (5). A deliberate check on the analyst’s own biases.</td></tr>
+<tr><td>4 · Module CIM</td><td data-l="What it did">Listed information problems before tools. Built a four-tier ladder with a minimum useful version for each tier. Ran an equity, safety and privacy check against its own list.</td><td data-l="The engineering idea underneath">Requirements before solutions (1). Constraints of the context of use (3, 9). A prospective hazard review (4).</td></tr>
+</tbody></table></div>
+
+<p>The match is loose and made in hindsight. The earlier parts were written from the bedside and from the map, and the engineering labels were added afterwards by the same author. Treat the table as a way of seeing, not as evidence that the earlier work followed these methods.</p>
+
+<h2>The same ideas, drawn for her</h2>
+<p>To make the link concrete, here are three tools sketched with only the facts already in Parts 3 and 4: a 15-year-old with fatigue and giddiness, documented iron deficiency anaemia, a transfusion about six years earlier, irregular cycles for a year, and a plan of tablets for months. No prompt module was run for this section.</p>
+
+<div class="note"><strong>Illustrations, not findings.</strong> Every table and diagram below is qualitative. No numbers are modelled and no study was appraised.</div>
+
+<h3>Tool 1 · Boundary and stakeholders</h3>
+<p>Part 4 found that the resource profile was mostly blanks. A boundary table shows the same thing from another angle.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Element</th><th>Role in the system</th><th>What Parts 3 and 4 tell us</th></tr></thead>
+<tbody>
+<tr><td>The patient</td><td data-l="Role in the system">Takes tablets, reports symptoms, lives with the effects</td><td data-l="What Parts 3 and 4 tell us">Her own priorities not yet asked</td></tr>
+<tr><td>Family and guardian</td><td data-l="Role in the system">Cooks, pays, keeps papers, decides about care</td><td data-l="What Parts 3 and 4 tell us">Largely blank</td></tr>
+<tr><td>School</td><td data-l="Role in the system">Where fatigue and giddiness show up, and a possible source of support</td><td data-l="What Parts 3 and 4 tell us">Not described</td></tr>
+<tr><td>Clinician and clinic</td><td data-l="Role in the system">Diagnoses, prescribes, schedules follow-up</td><td data-l="What Parts 3 and 4 tell us">Diagnosis documented, follow-up plan unclear</td></tr>
+<tr><td>Laboratory and pharmacy</td><td data-l="Role in the system">Produce results, supply tablets</td><td data-l="What Parts 3 and 4 tell us">Results documented, supply route unknown</td></tr>
+<tr><td>Records and communication</td><td data-l="Role in the system">Carry information between visits and people</td><td data-l="What Parts 3 and 4 tell us">The cause of the earlier transfusion may be unavailable</td></tr>
+</tbody></table></div>
+
+<p>The same plan can succeed or fail depending on which of these elements are within reach. A column full of unknowns is itself a result, and it agrees with Parts 3 and 4.</p>
+
+<h3>Tool 2 · Loops and delays</h3>
+<p>Part 3 used loops as lenses. Here two of them are drawn, with the caution that they are hypotheses about how such a situation could behave, not a model of her.</p>
+<figure class="loops">
+<svg viewBox="0 0 680 290" role="img" aria-labelledby="lt ld" xmlns="http://www.w3.org/2000/svg">
+<title id="lt">Two feedback loops for iron deficiency in an adolescent</title>
+<desc id="ld">Left, a reinforcing loop: low iron stores lead to fatigue and giddiness, then less appetite and activity, then poorer intake, which feeds back into low iron stores. Right, a balancing loop: low iron stores lead to symptoms being noticed, then care being sought and treatment started, then iron being taken and absorbed after a delay, which reduces low iron stores.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+</defs>
+<g style="color:var(--cx)">
+<rect class="nd" x="10" y="40" width="140" height="48" rx="6"/><text class="tx" x="80" y="69" text-anchor="middle">Low iron stores</text>
+<rect class="nd" x="180" y="40" width="140" height="48" rx="6"/><text class="tx" x="250" y="62" text-anchor="middle">Fatigue,</text><text class="tx" x="250" y="79" text-anchor="middle">giddiness</text>
+<rect class="nd" x="180" y="200" width="140" height="48" rx="6"/><text class="tx" x="250" y="222" text-anchor="middle">Less appetite</text><text class="tx" x="250" y="239" text-anchor="middle">and activity</text>
+<rect class="nd" x="10" y="200" width="140" height="48" rx="6"/><text class="tx" x="80" y="229" text-anchor="middle">Poorer intake</text>
+<path class="ar r" d="M152 64 L176 64" marker-end="url(#ah)"/>
+<path class="ar r" d="M250 90 L250 196" marker-end="url(#ah)"/>
+<path class="ar r" d="M178 224 L154 224" marker-end="url(#ah)"/>
+<path class="ar r" d="M80 196 L80 92" marker-end="url(#ah)"/>
+</g>
+<text class="rl" x="165" y="150" text-anchor="middle">R1</text>
+<text class="lb" x="165" y="168" text-anchor="middle">reinforcing spiral</text>
+<g style="color:var(--ai)">
+<rect class="nd" x="360" y="40" width="140" height="48" rx="6"/><text class="tx" x="430" y="69" text-anchor="middle">Low iron stores</text>
+<rect class="nd" x="530" y="40" width="140" height="48" rx="6"/><text class="tx" x="600" y="62" text-anchor="middle">Symptoms</text><text class="tx" x="600" y="79" text-anchor="middle">noticed</text>
+<rect class="nd" x="530" y="200" width="140" height="48" rx="6"/><text class="tx" x="600" y="222" text-anchor="middle">Care sought,</text><text class="tx" x="600" y="239" text-anchor="middle">treatment started</text>
+<rect class="nd" x="360" y="200" width="140" height="48" rx="6"/><text class="tx" x="430" y="222" text-anchor="middle">Iron taken</text><text class="tx" x="430" y="239" text-anchor="middle">and absorbed</text>
+<path class="ar b" d="M502 64 L526 64" marker-end="url(#ah)"/>
+<path class="ar b" d="M600 90 L600 196" marker-end="url(#ah)"/>
+<path class="ar b" d="M528 224 L504 224" marker-end="url(#ah)"/>
+<path class="ar b" d="M430 196 L430 92" marker-end="url(#ah)"/>
+</g>
+<text class="bl" x="515" y="150" text-anchor="middle">B1</text>
+<text class="lb" x="515" y="168" text-anchor="middle">balancing, with delays</text>
+<text class="lb" x="520" y="262" text-anchor="middle">delay: weeks to months before stores recover</text>
+<text class="lb" x="613" y="150">delay</text>
+<text class="lb" x="442" y="150">reduces</text>
+</svg>
+<figcaption>Two hypothesised loops. R1 can deepen the problem on its own. B1 is the route to recovery, and its delays are where it can fail. Arrows show influence, not proof of cause.</figcaption>
+</figure>
+<ul>
+<li><strong>Delays mislead.</strong> Symptoms and blood values may not move at the pace of the tablets. Someone may judge that “nothing is working” before the system has had time to respond, and stopping then would break the balancing loop early.</li>
+<li><strong>The recovery loop depends on steps outside medicine.</strong> Noticing symptoms, getting to care, getting the tablets and taking them daily are all links.</li>
+<li><strong>The reinforcing spiral may be hard to see from the clinic.</strong> A drop in appetite or activity at home is the kind of information a record tends to leave blank.</li>
+</ul>
+
+<h3>Tool 3 · Ways the care process could fail</h3>
+<p>Failure mode analysis lists how each step can go wrong, what happens next and how it would be caught. Severity and likelihood are left for the care team, since nothing here has been measured.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Step</th><th>How it could fail</th><th>What follows</th><th>How it might be caught</th></tr></thead>
+<tbody>
+<tr><td>Diagnosis</td><td data-l="How it could fail">The label closes the question and other causes are not revisited</td><td data-l="What follows">The reason for low iron stays unexamined</td><td data-l="How it might be caught">A named review point, with the open questions from Part 3 listed</td></tr>
+<tr><td>History</td><td data-l="How it could fail">The menstrual pattern or the cause of the transfusion is never clarified</td><td data-l="What follows">The plan rests on missing facts</td><td data-l="How it might be caught">Questions to the clinician and family, written down</td></tr>
+<tr><td>Prescription</td><td data-l="How it could fail">The routine does not fit school or family life</td><td data-l="What follows">Doses are missed without anyone saying so</td><td data-l="How it might be caught">Asking her, early, what is hard about it</td></tr>
+<tr><td>Side effects</td><td data-l="How it could fail">Discomfort leads her to stop quietly</td><td data-l="What follows">The recovery loop is interrupted and the spiral resumes</td><td data-l="How it might be caught">An easy way to report problems before the next visit</td></tr>
+<tr><td>Follow-up</td><td data-l="How it could fail">No date is set, or the visit is missed</td><td data-l="What follows">Nobody checks whether the loop is working</td><td data-l="How it might be caught">A date on a paper card and one reminder call (Part 4)</td></tr>
+<tr><td>Information</td><td data-l="How it could fail">Results and plans stay with one person or one clinic</td><td data-l="What follows">The next clinician starts again from blanks</td><td data-l="How it might be caught">A patient-held summary, shared with consent</td></tr>
+<tr><td>Fit to setting</td><td data-l="How it could fail">A tool is chosen for a higher tier than she has</td><td data-l="What follows">The support exists on paper only</td><td data-l="How it might be caught">Asking about phone and access before choosing any tool</td></tr>
+</tbody></table></div>
+
+<h3>What to watch, and who acts</h3>
+<p>A process that is not monitored cannot be corrected. For each loop the useful questions are what signal would show it drifting, how soon, and who is expected to respond.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Signal</th><th>What it could tell us</th><th>Who might act</th></tr></thead>
+<tbody>
+<tr><td>Blood response at an interval the clinician chooses</td><td data-l="What it could tell us">Whether the recovery loop is working at all</td><td data-l="Who might act">Clinician</td></tr>
+<tr><td>Tablets still being taken, by her own report</td><td data-l="What it could tell us">Whether the recovery loop is intact between visits</td><td data-l="Who might act">Patient, guardian, clinic contact</td></tr>
+<tr><td>Appetite, energy and school attendance</td><td data-l="What it could tell us">Whether the spiral is easing</td><td data-l="Who might act">Patient, family, school</td></tr>
+<tr><td>Next appointment still kept</td><td data-l="What it could tell us">Whether the check-up loop exists</td><td data-l="Who might act">Clinic, family</td></tr>
+</tbody></table></div>
+
+<h2>What the engineering lens added</h2>
+<p>Parts 3 and 4 were strong on what is missing and on what could help. The engineering lens added three things that were only implicit before.</p>
+<ul>
+<li><strong>Time delays.</strong> A plan that is working can look as if it is failing, and a plan that has failed can go unnoticed. Both need a plan for patience and a plan for noticing.</li>
+<li><strong>Failure of the process, not just the disease.</strong> Follow-up, information and routines can fail as surely as a drug can, and they are often cheaper to fix.</li>
+<li><strong>Monitoring with an owner.</strong> A signal is only useful if someone is expected to act on it.</li>
+</ul>
+
+<h2>What the series did not do with these tools</h2>
+<ul>
+<li>No quantitative model. No stock-and-flow, queueing or simulation work, and no data to run one on.</li>
+<li>No severity or likelihood ratings in the failure table.</li>
+<li>No testing of usability or workload with the patient, family or clinic staff.</li>
+<li>No interoperability or standards work. Part 4 only asked what information needs to travel.</li>
+<li>No population or organisational level. One case cannot say whether any of this scales.</li>
+</ul>
+
+<h2>Cautions</h2>
+<ul>
+<li><strong>She is not a machine.</strong> The series has argued she is a person with meaning, family and context. Engineering lenses sit beside the patient-centred facets from Part 2. They never replace them.</li>
+<li><strong>Measures can mislead.</strong> What is easy to measure, such as a haemoglobin value or an attended visit, may stand in for what matters to her.</li>
+<li><strong>Monitoring can become surveillance.</strong> For a teenager, watching cycles, tablets and appetite raises privacy and over-medicalisation questions that Part 4 already flagged.</li>
+<li><strong>The tools come from technical settings.</strong> Their fit to an adolescent in a family, and to a low-resource setting, is untested here.</li>
+</ul>
+
+<h2>What this part shows</h2>
+<ul>
+<li><strong>Systems engineering is a toolbox, not one method.</strong> Ten families answer ten different questions.</li>
+<li><strong>The series had been using some of it already.</strong> Boundaries, requirements before tools, loops with caution and a hazard check all appeared in Parts 1 to 4 under other names.</li>
+<li><strong>The tools make gaps visible.</strong> The boundary and failure tables both ended up mostly unknown for her, as in Parts 3 and 4.</li>
+<li><strong>Requirements belong to her too.</strong> The list is incomplete until she has been asked what matters most.</li>
+</ul>
+
+<h2>Limits</h2>
+<p>This is an orientation written by one author. The toolbox table is a simplification and is not a complete or authoritative list. The case sketches are one author’s reasoning, not a model that was built or tested, and no prompt module was run for them. The series has not shown that these tools improve care.</p>
+
+<h2>Try it yourself</h2>
+<p>Take a case you know well. Draw its boundary and mark every element you cannot describe. Sketch one reinforcing and one balancing loop and mark the delays. List five ways the care process could fail, and ask the patient and the care team which one worries them most. Do not paste identifiable patient information into any AI tool.</p>
+
+<div class="next"><h3>Next in the series</h3><p>Part 6 puts Parts 2 to 5 side by side and draws one integrated view of the case. Part 7 closes the series with a reflection on bringing evidence, context and computation together around the patient.</p></div>
+
+<div class="cite">
+<p><strong>How to cite:</strong> Vibe Rounds (2026). <em>Systems Engineering in Healthcare: What It Is and Where the Series Already Used It — Part 5.</em> Series: Complexity and Integration in Patient-Centred Care.</p>
+</div>
+</div></main>
+<footer>Part 5 of a seven-part series · For educational use only, not a clinical decision tool</footer>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bringing the Map Together — Part 6</title>
+<meta name="claude:search" content="Part 6 of a blog series on clinical intelligence. Brings together evidence-based medicine, complexity and informatics/AI for one adolescent with iron deficiency anaemia: what each part found, one integrated view, a repeatable sequence of steps, and what the series did and did not show. Educational, not a clinical tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;600;700&amp;display=swap">
+<style>
+:root{--bg:#f6f8f7;--surface:#fff;--ink:#17232b;--muted:#5b6a72;--line:#d8e1de;--ebm:#0f7c7a;--cx:#5b7d12;--ai:#1f4e9c;--navy:#17324d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171c;--surface:#16222a;--ink:#e6eeee;--muted:#9fb0b4;--line:#2a3a42;--ebm:#4fc3bf;--cx:#a5c85a;--ai:#7fa8ee;--navy:#0b2236}}
+:root[data-theme="dark"]{--bg:#0f171c;--surface:#16222a;--ink:#e6eeee;--muted:#9fb0b4;--line:#2a3a42;--ebm:#4fc3bf;--cx:#a5c85a;--ai:#7fa8ee;--navy:#0b2236}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 'Newsreader',Georgia,serif}
+h1,h2,h3,.ui{font-family:'Public Sans',system-ui,sans-serif}
+a{color:var(--ai)}
+header.hero{background:var(--navy);color:#fff;padding:56px 20px 44px}
+.wrap{max-width:720px;margin:0 auto}.wide{max-width:1000px;margin:0 auto}
+.hero .wrap{max-width:860px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0 14px;font-weight:700}
+.hero p{margin:0;color:#c9d9e2;font-size:20px}
+.hero .by{margin-top:22px;font:600 14px 'Public Sans',sans-serif;color:#9fc3d6}
+.badge{display:inline-block;font:600 13px 'Public Sans',sans-serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:99px}
+nav.series{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav.series .in{max-width:1000px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+nav.series a{white-space:nowrap;font:600 14px 'Public Sans',sans-serif;text-decoration:none;color:var(--muted);padding:6px 14px;border-radius:99px;border:1px solid var(--line)}
+nav.series a.on{background:var(--ebm);border-color:var(--ebm);color:#fff}
+nav.series a.soon{opacity:.55}
+main{padding:40px 20px 20px}
+main p{margin:0 0 1.15em}
+h2{font-size:28px;line-height:1.25;margin:2em 0 .5em}
+h3{font-size:20px;margin:1.4em 0 .3em}
+.lede{font-size:23px;line-height:1.55}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.4em 0}
+.card{background:var(--surface);border:1px solid var(--line);border-top-width:5px;border-radius:6px;padding:18px 20px}
+.card.s{border-top-color:var(--ai)}.card.p{border-top-color:var(--cx)}
+.card h3{margin:0 0 2px;font-size:19px}.card .tag{font:600 13.5px 'Public Sans',sans-serif;color:var(--muted);margin:0 0 8px}
+.card ul{margin:8px 0;padding-left:1.1em;font-size:16.5px;line-height:1.5}.card li{margin-bottom:.25em}
+.card .cq{font-style:italic;font-size:16.5px;line-height:1.5;margin:10px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.merge{background:var(--navy);color:#fff;border-radius:6px;padding:14px 20px;text-align:center;font:600 16px/1.45 'Public Sans',sans-serif;margin-bottom:1.6em}
+.tablewrap{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font:15.5px/1.5 'Public Sans',sans-serif;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:rgba(15,124,122,.1)}
+.dims{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.4em 0}
+.dim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cx);padding:12px 14px;border-radius:4px;font:15px/1.5 'Public Sans',sans-serif}
+.dim b{display:block;font-size:16px;margin-bottom:2px}.dim span{color:var(--muted)}
+.dims.core .dim{border-left-color:var(--ebm)}
+.loop{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.45 'Public Sans',sans-serif}
+.loop li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:0 0 22px;position:relative}
+.loop li:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);color:var(--muted);font-size:18px}
+.loop li:last-child{border-style:dashed}
+blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:4px solid var(--ebm);font-size:22px;font-style:italic}
+.facets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.4em 0}
+.facet{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;font:15px/1.5 'Public Sans',sans-serif}
+.facet h3{margin:0 0 4px;font-size:16px}.facet.t{border-color:var(--ai)}
+.note{font:15px/1.55 'Public Sans',sans-serif;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:2em 0}
+ul{padding-left:1.2em}li{margin-bottom:.45em}
+.next{margin:2.4em 0;padding:22px;border-radius:8px;background:var(--navy);color:#fff}
+.next h3{margin:0 0 6px;color:#fff}.next p{margin:0;color:#c9d9e2;font-size:17px}
+.cite{font:15px/1.6 'Public Sans',sans-serif;border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}
+.cite p{margin:0 0 .6em}
+footer{font:13.5px/1.6 'Public Sans',sans-serif;color:var(--muted);text-align:center;padding:30px 20px 50px}
+@media(max-width:700px){body{font-size:18px}.two,.facets,.dims{grid-template-columns:1fr}h2{font-size:24px}}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word;overflow-x:hidden}
+img{max-width:100%}
+nav.series .in{-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
+nav.series .in::-webkit-scrollbar{display:none}
+nav.series a{min-height:40px;display:inline-flex;align-items:center;scroll-snap-align:start}
+nav.series a.on{position:relative}
+@media(max-width:900px){.dims{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ body{font-size:17.5px;line-height:1.65}
+ header.hero{padding:34px 18px 28px}
+ .hero h1{font-size:27px;line-height:1.2}
+ .hero p{font-size:17.5px}
+ .hero .by{font-size:13px;line-height:1.5}
+ main{padding:26px 16px 10px}
+ .lede{font-size:20px;line-height:1.5}
+ h2{font-size:22px;margin-top:1.7em}
+ h3{font-size:18px}
+ blockquote{font-size:19px;padding-left:14px}
+ figure{padding:0;margin:1.6em -8px}
+ figure .frame{padding:6px;border-radius:6px}
+ .card,.facet,.dim,.pillar,.keys,.note{padding-left:14px;padding-right:14px}
+ .dims{grid-template-columns:1fr}
+ .part{padding:16px 16px}.part h2{font-size:20px}
+ .next{padding:16px}.cite{font-size:14px}
+ .tablewrap{overflow:visible}
+ table.stack,table.stack thead,table.stack tbody,table.stack tr,table.stack td{display:block;min-width:0;width:100%}
+ table.stack thead{position:absolute;left:-9999px}
+ table.stack tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;overflow:hidden}
+ table.stack td{border:0;border-bottom:1px solid var(--line);padding:8px 12px}
+ table.stack td:first-child{background:rgba(15,124,122,.1);font-weight:700}
+ table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:1px}
+ table.stack td:last-child{border-bottom:0}
+}
+.zclose{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:30;display:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#111;font:700 15px 'Public Sans',sans-serif}
+.zoom.open~.zclose{display:block}
+.hint{display:none}
+@media(max-width:700px){.hint{display:block;font:13px/1.4 'Public Sans',sans-serif;color:#cfe;text-align:center;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.4em 0}
+.three .card{border-top-color:var(--ebm)}.three .card p{margin:0;font-size:16px;line-height:1.5}
+.warn{background:#fff6e0;border:1px solid #e2b24a;border-left-width:5px;border-radius:6px;padding:14px 16px;margin:1.6em 0;font:15.5px/1.55 'Public Sans',sans-serif;color:#2b2411}
+.warn b{display:block;margin-bottom:4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .warn{background:#2b2411;border-color:#8a6d1f;color:#f1e6c8}}
+:root[data-theme="dark"] .warn{background:#2b2411;border-color:#8a6d1f;color:#f1e6c8}
+.turns{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.5 'Public Sans',sans-serif;counter-reset:t}
+.turns li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ebm);border-radius:6px;padding:10px 14px;margin:0 0 10px;counter-increment:t}
+.turns li::before{content:"Turn " counter(t);display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.turns b{font-weight:600}
+@media(max-width:700px){.three{grid-template-columns:1fr}}
+
+.dimgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.4em 0;font:15px/1.45 'Public Sans',sans-serif}
+.dimgrid div{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cx);border-radius:4px;padding:10px 14px}
+.dimgrid div.blank{border-left-color:#c9a13b;border-style:dashed;border-left-style:solid}
+.dimgrid b{display:block}.dimgrid span{color:var(--muted)}
+.tl{list-style:none;padding:0;margin:1.4em 0;font:15.5px/1.5 'Public Sans',sans-serif;border-left:3px solid var(--ebm);margin-left:6px}
+.tl li{padding:0 0 14px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--ebm)}
+.tl b{display:block}.tl span{color:var(--muted)}
+.tag{display:inline-block;font:600 12.5px 'Public Sans',sans-serif;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-right:4px;color:var(--muted)}
+@media(max-width:700px){.dimgrid{grid-template-columns:1fr}}
+
+.ladder{display:grid;gap:12px;margin:1.4em 0;font:15px/1.5 'Public Sans',sans-serif}
+.rung{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;border-left:6px solid var(--ebm)}
+.rung.t2{border-left-color:var(--cx)}.rung.t3{border-left-color:var(--ai)}.rung.t4{border-left-color:var(--navy)}
+.rung h3{margin:0 0 4px;font-size:16.5px}.rung ul{margin:6px 0;padding-left:1.1em}.rung li{margin-bottom:.2em}
+.rung .min{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="badge">Part 6 · Synthesis</span>
+<h1>Bringing the Map Together: One Patient, Four Lenses</h1>
+<p>Parts 1 to 5 built a map, tried it on one girl and named the engineering ideas underneath. Part 6 asks what the whole exercise adds up to, and what it does not.</p>
+<div class="by">By Dr. Avinash Kumar Gupta (Vibe Rounds) · Series: Complexity and Integration in Patient-Centred Care</div>
+</div></header>
+<nav class="series" aria-label="Series"><div class="in">
+<a href="index.html">Index</a>
+<a href="part1.html">Part 1 · Clinical Intelligence</a>
+<a href="part2.html">Part 2 · Studying Clinical Complexity</a>
+<a href="part3.html">Part 3 · Putting the Module to Work</a>
+<a href="part4.html">Part 4 · Evidence, Technology and Setting</a>
+<a href="part5.html">Part 5 · Systems Engineering</a>
+<a href="part6.html" class="on" aria-current="page">Part 6 · Bringing It Together</a>
+<a href="part7.html">Part 7 · Closing Reflection</a>
+</div></nav>
+<main><div class="wrap">
+<p class="lede">The series began with a claim: good evidence is not enough if it does not fit the patient or cannot be used at the bedside. A single 15-year-old with fatigue and giddiness was the test.</p>
+<p>This part does not add a new tool. It puts the earlier parts side by side, draws one integrated view of the case, and writes down a sequence that a reader can repeat on a patient of their own. It is also where the limits are stated plainly, because a map is only useful if you know how far it can be trusted.</p>
+
+<div class="note"><strong>A learning exercise, not clinical advice.</strong> Everything here is an educational reading of a public, de-identified case. It does not diagnose, recommend treatment or comment on how the real patient was managed. No study or guideline was appraised in this series.</div>
+
+<h2>The map in one paragraph</h2>
+<p>Part 1 proposed that clinical intelligence sits where three fields meet: evidence-based medicine (is what we believe true?), complexity (how does this person live and change?) and informatics with AI (how do we represent and carry this knowledge to the point of care?). The three feed one another in a loop, and the patient, the clinician, the family and the social setting stay at the centre.</p>
+
+<h2>What each part found in the same patient</h2>
+<p>Each of the next four parts looked at the same case through a different lens. The table puts the findings in one place.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Part</th><th>Lens</th><th>What it asked</th><th>What it mostly found</th></tr></thead>
+<tbody>
+<tr><td>2 · Complexity</td><td data-l="Lens">Patient-centred and systems science, side by side</td><td data-l="What it asked">What makes a patient complex, and how do we study it?</td><td data-l="What it mostly found">Complexity starts with the person and changes over time. Systems tools are methods inside it, not its definition.</td></tr>
+<tr><td>3 · Module PCC</td><td data-l="Lens">Whole person and timeline</td><td data-l="What it asked">What does the record leave out?</td><td data-l="What it mostly found">The biological dimension was well described and the rest was thin. Only one of six interactions was documented. Her own voice was the least represented.</td></tr>
+<tr><td>4 · Module CIM</td><td data-l="Lens">Evidence, technology and setting</td><td data-l="What it asked">Which evidence matters, which tools could help, and what is realistic where she lives?</td><td data-l="What it mostly found">Six answerable questions and a search plan with nothing appraised. A four-tier ladder starting from a paper card. The setting was the weakest assumption.</td></tr>
+<tr><td>5 · Systems engineering in healthcare</td><td data-l="Lens">Engineering tools, and the series' own use of them</td><td data-l="What it asked">What do engineers actually do in health care, and had Parts 1 to 4 already used their ideas?</td><td data-l="What it mostly found">Yes, in spirit: boundaries, requirements before tools, loops with delays, a hazard check and feedback from outcomes. Drawn for her, follow-up and information flow looked like the weak links.</td></tr>
+</tbody></table></div>
+<p>Four different lenses, used at different times and in different ways, kept arriving at the same places. That agreement is encouraging, but it is not proof. The same author and the same case produced all of it.</p>
+
+<h2>Where the lenses agreed</h2>
+<ul>
+<li><strong>A label is a starting point.</strong> The diagnosis, iron deficiency anaemia, was documented. The reason it began early enough to need a transfusion about six years earlier was not.</li>
+<li><strong>Most of the map was blank.</strong> The whole-person dimensions, the resource profile, the boundary table and the failure table all ended up largely filled with “not yet asked”. A column of unknowns is itself a finding.</li>
+<li><strong>The care process can fail like a drug can.</strong> Follow-up dates, reminders, a record that travels with her and an easy way to report side effects are cheap, and they decide whether the plan works.</li>
+<li><strong>Simple is a serious option.</strong> A paper card and one reminder call came out as the starting point at her likely tier. A more advanced tool was never assumed to be better.</li>
+<li><strong>She has not been asked.</strong> What matters most to her was “not yet asked” in Parts 3, 4 and 5.</li>
+</ul>
+
+<h2>One integrated view</h2>
+<p>Here is the case as a single picture, built from the earlier parts. Each row is a pillar of the original map, with what it contributed and what it still needs.</p>
+<div class="dims core">
+<div class="dim"><b>Evidence</b><span>Six questions written, searches planned, nothing appraised. Needs: sources found, pasted and appraised, with attention to diet, worm burden and local delivery.</span></div>
+<div class="dim"><b>Complexity</b><span>Six dimensions, a timeline with gaps and two hypothesised loops with delays. Needs: the missing history, her account, and the cause of the earlier transfusion.</span></div>
+<div class="dim"><b>Informatics and AI</b><span>Information problems listed before tools. Candidates by tier, none appraised. Needs: the real setting, consent and privacy planning for a minor.</span></div>
+</div>
+<div class="dims">
+<div class="dim"><b>Clinician judgment</b><span>Open questions on cause, labs, follow-up and cycles.</span></div>
+<div class="dim"><b>Her perspective</b><span>Not yet asked. This comes first.</span></div>
+<div class="dim"><b>Family and care team</b><span>Who cooks, pays, keeps papers and decides is unknown.</span></div>
+</div>
+<p>The centre of the original map, the patient and those around her, is where the integrated view is thinnest. That is not a flaw of the drawing. It describes the record accurately, and it tells the reader where the next conversation should begin.</p>
+
+<h2>A sequence you can repeat</h2>
+<p>The parts suggest an order of work. It is a suggestion from one author, not a validated method.</p>
+<ol class="loop">
+<li><b>Hear the person first.</b> What matters most to her, what she fears, what is hard day to day. Nothing below replaces this.</li>
+<li><b>Map what the record leaves out (Module PCC).</b> Whole-person dimensions, a timeline with holes marked, every link labelled as documented or hypothesis.</li>
+<li><b>Ask answerable questions and plan the search (Module CIM).</b> Write the questions so she can rank them. Find the sources yourself and appraise them. “No good evidence found” is allowed.</li>
+<li><b>List information problems, then match tools to the setting.</b> Confirm the tier with the family. Start at the simplest useful rung.</li>
+<li><b>Test the care process like a system.</b> Draw the boundary, sketch loops and delays, list ways it could fail, and decide what to watch and who acts.</li>
+<li><b>Challenge your own map.</b> Privacy, exclusion, bias, cost shifted to the family, over-medicalisation, and whose voice is missing.</li>
+<li><b>Act with her, then look at what happened and revise.</b> The loop closes only when someone reads the outcome.</li>
+</ol>
+<p>The last step is the same loop that the triangle in Part 1 described: real-world experience improves the evidence, and the evidence is carried back into practice. A map used once is a worksheet. A map revisited is closer to what the series called clinical intelligence.</p>
+
+<h2>What this series did not show</h2>
+<blockquote>A map that admits its blanks is more truthful than one decorated with citations nobody checked.</blockquote>
+<ul>
+<li><strong>It did not show that any of this improves care.</strong> It showed how the prompts and tools behave on one case.</li>
+<li><strong>One case, one author.</strong> The same person chose the case, wrote the modules and read the output. Independent users, other conditions and other settings may behave differently.</li>
+<li><strong>Single-pass runs.</strong> The modules are designed as conversations, and here they were run once over written text. The lab images could not be read, so no laboratory values were used.</li>
+<li><strong>No appraisal.</strong> Every evidence statement carries the label “general knowledge, verify”. Anyone using these ideas should go to the original sources.</li>
+<li><strong>Untested modules.</strong> Module PCC and Module CIM have not been peer-reviewed or tested for harm, bias or reliability.</li>
+<li><strong>Borrowed tools, used loosely.</strong> Systems engineering was built for technical systems, and the series used its ideas informally. No model was built, no ratings were made and no one tested the fit to an adolescent in a family.</li>
+</ul>
+
+<h2>The four questions to carry away</h2>
+<ol>
+<li>Is what I believe about this problem true, and have I checked the source?</li>
+<li>Does it hold for this person, in this life, in this place?</li>
+<li>What is the simplest support that is useful, safe, affordable and acceptable here?</li>
+<li>Have I asked her, and who will notice if it stops working?</li>
+</ol>
+
+<h2>Try it yourself</h2>
+<p>Run <a href="https://github.com/avi33tbtt/avi33tbtt.github.io/blob/master/Prompts/Module-PCC-Patient-Centred-Complexity-Analysis.md" rel="noopener">Module PCC</a> on a case you know, use its summary as the input to <a href="https://github.com/avi33tbtt/avi33tbtt.github.io/blob/master/Prompts/Module-CIM-Clinical-Intelligence-Mapping.md" rel="noopener">Module CIM</a>, then draw the boundary and loops as in Part 5. Describe the real setting honestly, find and appraise the sources yourself, and take the open questions to a supervising clinician and to the patient. Do not paste identifiable patient information into any AI tool.</p>
+
+<div class="next"><h3>Next in the series</h3><p>Part 7 is the closing reflection. It leaves the modules and tools aside and asks what it takes to bring evidence, context and computation together around one person.</p></div>
+
+<div class="cite">
+<p><strong>How to cite:</strong> Vibe Rounds (2026). <em>Bringing the Map Together: One Patient, Four Lenses — Part 6.</em> Series: Complexity and Integration in Patient-Centred Care.</p>
+</div>
+</div></main>
+<footer>Part 6 of a seven-part series · For educational use only, not a clinical decision tool</footer>
+</body>
+</html>
