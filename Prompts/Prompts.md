@@ -200,6 +200,7 @@ Each module is a process with a lifecycle. Every module follows a consistent str
 | -- | [Clinical Case Learning Loop — What / Where / Do](clinical-case-what-where-do.md) | Clinical Case Learning Loop — What / Where / Do |
 | -- | [Case Reasoning Knowledge Graph](case-reasoning-knowledge-graph.md) | Case Reasoning Knowledge Graph |
 | -- | [Module RP — Research Paper → Insight & Pipeline Generator](Module-RP-Research-Paper-to-Pipeline.md) | Module RP — Research Paper → Insight & Pipeline Generator |
+| -- | [Module PCC — Patient-Centred Complexity Analysis](Module-PCC-Patient-Centred-Complexity-Analysis.md) | Module PCC — Patient-Centred Complexity Analysis |
 
 
 
